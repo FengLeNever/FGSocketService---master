@@ -1,4 +1,5 @@
 
+
 > 虽然CocoaAsyncSocket已经非常的成熟，但是由于项目，业务，协议等不同导致tcp模块的公用性不高，需要根据协议重新订制调整，不能直接拷贝框架使用。
 有感于以前项目中通信框架的十分臃肿（...每个协议号对应着一个Model类的架构，怎么吐槽），对项目的Tcp框架重新梳理，拿出来和大家分享一下，肯定有不完善之处，希望各位大佬指点。
 
@@ -37,7 +38,7 @@ FGSocketPacket声明协议类型和数据，子类通过初始化方法填充数
 //用户登录,满足了可以连接Socket的条件,内部自动调用连接方法
 [[FGSocketService shareSocketService] appLogin];
 //发送数据包,传递协议号和数据
-[[FGSocketService shareSocketService] sendPacketWithPacketType:kSocetMsgType content:@{
+[[FGSocketService shareSocketService] sendPacketWithPacketType:FGSocket_Msg_Auth content:@{
 //组装数据
 }];
 //退出登录,清理数据,断开连接,禁止重连
